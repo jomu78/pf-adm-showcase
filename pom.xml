@@ -10,14 +10,14 @@
 
   <groupId>de.muehlencord.pf-adm</groupId>
   <artifactId>pf-adm-showcase</artifactId>
-  <version>0.4.1-SNAPSHOT</version>
+  <version>0.4.1</version>
   <name>pf-adm-showcase</name>
 
   <scm>
     <connection>https://github.com/jomu78/pf-adm-showcase.git</connection>
     <developerConnection>scm:git:git@github.com:jomu78/pf-adm-showcase.git</developerConnection>
     <url>https://github.com/jomu78/pf-adm-showcase</url>
-    <tag>HEAD</tag>
+    <tag>pf-adm-showcase-0.4.1</tag>
   </scm>
 
   <issueManagement>
