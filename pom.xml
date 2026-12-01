@@ -4,13 +4,13 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.0.6</version>
+    <version>4.0.10</version>
     <relativePath />
   </parent>
 
   <groupId>de.muehlencord.pf-adm</groupId>
   <artifactId>pf-adm-showcase</artifactId>
-  <version>0.3.1-SNAPSHOT</version>
+  <version>0.4.1-SNAPSHOT</version>
   <name>pf-adm-showcase</name>
 
   <scm>
@@ -29,8 +29,8 @@
     <java.version>25</java.version>
 
     <!-- dependency versions -->
-    <pf-adm.version>0.3.0</pf-adm.version>
-    <joinfaces.version>6.0.6.1</joinfaces.version>
+    <pf-adm.version>0.4.1</pf-adm.version>
+    <joinfaces.version>6.0.10</joinfaces.version>
 
     <!-- plugin versions -->
     <docker-maven-plugin.version>0.48.1</docker-maven-plugin.version>
@@ -80,6 +80,21 @@
       <optional>true</optional>
     </dependency>
   </dependencies>
+
+  <repositories>
+    <!-- pf-adm SNAPSHOTs are deployed to the Maven Central  snapshot repository -->
+    <repository>
+      <id>central-snapshots</id>
+      <name>Central Snapshots</name>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+      <releases>
+        <enabled>false</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
 
   <build>
     <plugins>

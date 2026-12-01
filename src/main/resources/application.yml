@@ -12,12 +12,14 @@ pf-adm:
   render-bread-crumb: true
   render-menu-search: true
   render-scroll-to-top: true
+  render-form-asterisks: true
   support-bootstrap-icons: false
   support-font-awesome: true
   index-page: /web/index.xhtml
   template-path: /WEB-INF/template/template.xhtml
   template-top-path: /WEB-INF/template/template-top.xhtml
   left-menu-template: true
+  render-ajax-status: true
 joinfaces:
   faces:
     project-stage: Production
