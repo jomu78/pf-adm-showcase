@@ -60,8 +60,18 @@
               <p:menuitem value="Delete" actionListener="#{buttonView.delete}" ajax="false"
                           icon="fa fa-close"/>
               <p:divider />
-              <p:menuitem value="Homepage" url="/" icon="fa fa-link"/>
+              <p:menuitem value="Homepage" outcome="#{pfAdmConfig.indexPage}" icon="fa fa-link"/>
             </p:splitButton>
+          </div>
+          <div class="col-sm-12 col-md-3">
+            <p:menuButton value="Actions" icon="pi pi-bars" styleClass="btn-info btn-block">
+              <p:menuitem value="Update" actionListener="#{buttonView.update}" update="growl" ignoreAutoUpdate="true"
+                          icon="pi pi-refresh"/>
+              <p:menuitem value="Delete" actionListener="#{buttonView.delete}" update="growl" ignoreAutoUpdate="true"
+                          icon="pi pi-times"/>
+              <p:divider/>
+              <p:menuitem value="Homepage" outcome="#{pfAdmConfig.indexPage}" icon="pi pi-link"/>
+            </p:menuButton>
           </div>
           <div class="col-sm-12 col-md-3">
             <p:commandButton id="buttonSmallScreen" value="Small screens only" update="growl" ignoreAutoUpdate="true"

@@ -79,6 +79,15 @@
                              styleClass="btn-danger btn-block"/>
           </div>
 
+          <div class="col-sm-12">
+            <h3>Error Pages</h3>
+          </div>
+          <div class="col-sm-12 col-md-3">
+            <p:linkButton value="open a missing page (404)" id="pageNotFound"
+                          href="#{request.contextPath}/web/does-not-exist.xhtml"
+                          styleClass="btn-warning btn-block"/>
+          </div>
+
         </div>
       </p:panel>
     </h:form>

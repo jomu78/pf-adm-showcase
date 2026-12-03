@@ -2,6 +2,7 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
                 xmlns:p="http://primefaces.org/ui"
                 template="#{layoutView.template}"
 >
@@ -42,7 +43,51 @@
           </p:commandButton>
         </div>
       </p:panel>
+
+      <p:panel header="Dropdown in a Dialog" styleClass="card no-border">
+        <p>
+          PrimeFaces moves the dropdown panel of a <code>selectOneMenu</code>, <code>autoComplete</code>, or
+          <code>selectCheckboxMenu</code> inside a dialog to <code>&lt;body&gt;</code>. When the dialog's form is
+          re-rendered before it opens, the old panel stays behind and the dropdown opens in the top left corner of
+          the screen. Calling <code>PfAdm.dropOrphanOverlayPanels('order-form')</code> in the <code>onstart</code>
+          of that request removes the stale panel. Open the dialog several times to see the dropdown stay aligned.
+        </p>
+        <p>
+          The last product has a very long label: the dropdown panel is capped at the viewport width instead of
+          growing past the screen edge.
+        </p>
+        <p:commandButton value="Edit Order" icon="pi pi-shopping-cart" styleClass="btn-primary"
+                         actionListener="#{dialogView.editOrder}"
+                         onstart="PfAdm.dropOrphanOverlayPanels('order-form')"
+                         update=":order-form" oncomplete="PF('orderDialog').show()"/>
+      </p:panel>
     </h:form>
+
+    <!-- Dialog whose form is re-rendered on every open; see "Dropdown in a Dialog" -->
+    <p:dialog header="Edit Order" widgetVar="orderDialog" modal="true" showEffect="fade"
+              hideEffect="fade" width="420" responsive="true">
+      <h:form id="order-form">
+        <div class="row g-3 ui-fluid">
+          <div class="col-12">
+            <p:outputLabel for="orderNumber" value="Order number"/>
+            <h:outputText id="orderNumber" value="#{dialogView.orderCount}" styleClass="d-block"/>
+          </div>
+          <div class="col-12">
+            <p:outputLabel for="product" value="Product"/>
+            <p:selectOneMenu id="product" value="#{dialogView.product}">
+              <f:selectItems value="#{dialogView.products}"/>
+            </p:selectOneMenu>
+          </div>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-3">
+          <p:commandButton value="Cancel" type="button" styleClass="btn-secondary"
+                           onclick="PF('orderDialog').hide()"/>
+          <p:commandButton value="Save" icon="pi pi-check" styleClass="btn-primary"
+                           actionListener="#{dialogView.saveOrder}" update="msgs"
+                           oncomplete="PF('orderDialog').hide()"/>
+        </div>
+      </h:form>
+    </p:dialog>
 
     <!-- Basic modal dialog -->
     <p:dialog header="Movie Details" widgetVar="basicDialog" modal="true" showEffect="fade"

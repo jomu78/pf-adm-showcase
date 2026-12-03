@@ -8,7 +8,7 @@ pf-adm:
   skin: skin-purple
   render-brand-text: true
   render-logo: false
-  render-full-screen-toggle: false
+  render-full-screen-toggle: true
   render-bread-crumb: true
   render-menu-search: true
   render-scroll-to-top: true
